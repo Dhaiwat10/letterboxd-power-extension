@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Letterboxd Spoiler-Free Ratings",
+  "version": "0.1.0",
+  "description": "Hides Letterboxd ratings for films you haven't watched yet, so you can form your own opinion first. Ratings appear once you've logged the film.",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["*://*.letterboxd.com/*"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "Spoiler-Free Ratings"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://letterboxd.com/*", "*://*.letterboxd.com/*"],
+      "css": ["src/content.css"],
+      "js": ["src/content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}

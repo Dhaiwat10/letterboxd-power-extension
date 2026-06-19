@@ -1,0 +1,87 @@
+/*
+ * Spoiler-Free Ratings — default-hide CSS.
+ *
+ * Everything that reveals a rating is hidden BY DEFAULT (while html.lbph-on is
+ * set). content.js then adds `.lbph-show` to the specific ratings that belong
+ * to films you've already watched (or buckets you've disabled). Hiding first
+ * and revealing second is what prevents a "flash of rating" before the JS runs.
+ */
+
+/* ---- Film-page aggregate rating + histogram ---- */
+html.lbph-on .ratings-histogram-chart:not(.lbph-show),
+html.lbph-on .average-rating:not(.lbph-show),
+html.lbph-on .display-rating:not(.lbph-show) {
+  visibility: hidden !important;
+}
+
+/* ---- Inline displayed star ratings (reviews, activity, posters) ----
+   Broad on purpose: Letterboxd renders friend/review ratings as `.rating`
+   sometimes with a `rated-N` modifier and sometimes without. We hide every
+   `.rating` by default; content.js re-shows the interactive rate widget and
+   anything belonging to a watched film. */
+html.lbph-on .rating:not(.lbph-show) {
+  visibility: hidden !important;
+}
+
+/* ---- Placeholder shown in place of a hidden film-page histogram ---- */
+.lbph-placeholder {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  margin: 0 0 16px;
+  border: 1px dashed rgba(153, 175, 197, 0.4);
+  border-radius: 6px;
+  color: #9ab;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.lbph-placeholder button {
+  cursor: pointer;
+  background: #00b020;
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.lbph-placeholder button:hover {
+  background: #00c020;
+}
+/* Once revealed, collapse to a bare "Hide again" control. */
+.lbph-placeholder.lbph-revealed {
+  border: none;
+  padding: 0 0 8px;
+  margin: 0;
+}
+.lbph-placeholder.lbph-revealed button {
+  background: transparent;
+  color: #678;
+  padding: 2px 0;
+  font-weight: 500;
+  text-decoration: underline;
+}
+.lbph-placeholder.lbph-revealed button:hover {
+  background: transparent;
+  color: #9ab;
+}
+
+/* ---- Small click-to-reveal chip placed next to a hidden inline rating ---- */
+.lbph-chip {
+  display: inline-block;
+  cursor: pointer;
+  font-size: 0.85em;
+  line-height: 1;
+  padding: 1px 5px;
+  margin-left: 2px;
+  border-radius: 3px;
+  background: rgba(120, 140, 160, 0.22);
+  color: #8a9ba8;
+  vertical-align: middle;
+  user-select: none;
+}
+.lbph-chip:hover {
+  background: rgba(120, 140, 160, 0.4);
+}
