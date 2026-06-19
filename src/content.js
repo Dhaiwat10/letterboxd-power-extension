@@ -222,10 +222,43 @@
     });
   }
 
+  // ---- hover tooltips -----------------------------------------------------
+  // Letterboxd builds hover tooltips from `data-original-title` / `title` on the
+  // trigger element. Rating *elements* that appear inside a tooltip are already
+  // hidden by content.css (it targets `.rating`/`.average-rating` everywhere);
+  // this scrubs any rating embedded as plain TEXT in those attributes, so an
+  // average can't surface on hover for a film you haven't watched.
+  const RATING_TEXT_RE =
+    /[★½]+|\b\d(?:\.\d)?\s*(?:\/\s*5|out of 5|stars?)\b/gi;
+
+  function scrubTooltips() {
+    const triggers = document.querySelectorAll(
+      "[data-original-title], [data-js-tooltip], [title]"
+    );
+    triggers.forEach((el) => {
+      if (el.lbphTipDone) return;
+      el.lbphTipDone = true;
+      const slug = slugForRating(el);
+      if (slug && watched.has(slug)) return; // watched → leave it intact
+      ["data-original-title", "data-js-tooltip", "title"].forEach((attr) => {
+        const v = el.getAttribute(attr);
+        if (!v) return;
+        RATING_TEXT_RE.lastIndex = 0;
+        if (!RATING_TEXT_RE.test(v)) return;
+        const cleaned = v
+          .replace(RATING_TEXT_RE, "")
+          .replace(/\s{2,}/g, " ")
+          .trim();
+        if (cleaned !== v) el.setAttribute(attr, cleaned);
+      });
+    });
+  }
+
   function apply() {
     if (!root.classList.contains("lbph-on")) return;
     applyAggregate();
     applyInline();
+    scrubTooltips();
   }
 
   // ---- lifecycle ----------------------------------------------------------

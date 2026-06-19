@@ -16,7 +16,10 @@ there's always a one-click peek when you actually want it.
    fetch uses your existing Letterboxd login cookies, so private profiles work
    too.
 3. **Manual override.** Hidden inline ratings get a small "reveal" chip, and hidden
-   film-page histograms get a "Reveal anyway" button.
+   film-page histograms get a "Reveal anyway" button. Both toggle back to hidden.
+4. **Hover tooltips.** Rating elements inside Letterboxd's hover tooltips are
+   covered by the same default-hide CSS; any rating embedded as plain text in a
+   tooltip's `data-original-title`/`title` is scrubbed for unwatched films.
 
 ## What gets hidden
 
@@ -37,8 +40,6 @@ Each category can be toggled in the popup.
 
 ## Known gaps / TODO
 
-- **Poster hover tooltips.** Letterboxd's hover tooltip fetches an average
-  rating into `data-original-title`; that path isn't intercepted yet.
 - **Selector drift.** Letterboxd can change class names. The targets live in
   `src/content.css` and the query selectors in `src/content.js` — adjust there
   if ratings stop hiding.
